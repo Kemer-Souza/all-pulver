@@ -1,24 +1,41 @@
 import * as SQLite from "expo-sqlite";
 
-export const db = SQLite.openDatabase("database.sqlite");
+// No Expo 51 (expo-sqlite v14+), utilizamos openDatabaseSync
+export const db = SQLite.openDatabaseSync("database.sqlite");
 
-export const executeTransaction = (
+/**
+ * Wrapper para manter compatibilidade com o código antigo enquanto usa a nova API do Expo 51.
+ */
+export const executeTransaction = async (
   sql: string,
-  values?: (string | number | null)[]
-) => {
-  return new Promise<SQLite.SQLResultSet>((resolve, reject) => {
-    db.transaction((tx) => {
-      tx.executeSql(
-        sql,
-        values,
-        (_, resultSet) => {
-          resolve(resultSet);
+  values: any[] = []
+): Promise<any> => {
+  const normalizedSql = sql.trim().toUpperCase();
+
+  try {
+    if (normalizedSql.startsWith("SELECT")) {
+      const rows = await db.getAllAsync(sql, ...values);
+      return {
+        rows: {
+          _array: rows,
+          length: rows.length,
+          item: (idx: number) => rows[idx]
         },
-        (_, error) => {
-          reject(error);
-          return true; // rollback
+      };
+    } else {
+      const result = await db.runAsync(sql, ...values);
+      return {
+        insertId: result.lastInsertRowId,
+        rowsAffected: result.changes,
+        rows: {
+          _array: [],
+          length: 0,
+          item: () => null
         }
-      );
-    });
-  });
+      };
+    }
+  } catch (error) {
+    console.error("SQLite Error:", error);
+    throw error;
+  }
 };

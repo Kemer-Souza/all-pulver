@@ -6,18 +6,20 @@ import { useState } from 'react';
 import { Fab, Icon, NativeBaseProvider } from 'native-base';
 
 const example = [
-  {
-    name: 'Talhão 10',
-    ha: 15
-  }
+  // {
+  //   name: 'Talhão 10',
+  //   ha: 15
+  // }
 ]
+
+//PROVISORIO!! DEPOIS TROCA O "FAZENDA " POR fazName:route.params.fazName E TA TUDO CERTO!
 
 export default function App({route}) {
   const navigation = useNavigation()
   const [modalAddFaz, setModalAddFaz] = useState(false)
   const [talhoes, setTalhoes] = useState(example)
 
-  console.log(route.params.fazName)
+ // console.log(route.params.fazName)
 
 
   const openCloseModal = () => {
@@ -38,18 +40,19 @@ export default function App({route}) {
           <Ionicons name='arrow-back' size={20} color={'#fff'}></Ionicons>
 
         </TouchableOpacity>
-        <Text style={styles.title}>Pulverizaçoes</Text>
+        <Text style={styles.title}>ALL DRONES</Text>
+        
       </View>
       <View style={styles.body}>
         <View style={{ padding: 5 , alignItems:'center',marginTop:10}}>
 
-          <Text style={{ fontWeight: 'bold', fontSize:20 }}>Fazenda {route.params.fazName}</Text>
+          <Text style={{ fontWeight: 'bold', fontSize:20 }}>Fazenda</Text>
         </View>
         <ScrollView style={styles.box}>
           {talhoes.map((t,i) => (
 
 
-            <TouchableOpacity onPress={()=>navigation.navigate("Talhao",{talhaoName:t.name, fazName:route.params.fazName, haTotal:t.ha})} key={t.name} style={styles.card}>
+            <TouchableOpacity onPress={()=>navigation.navigate("Talhao",{talhaoName:t.name, fazName:'Fazenda', haTotal:t.ha})} key={t.name} style={styles.card}>
 
               <Text style={styles.titleCad}>{t.name}</Text>
               <Text style={styles.subTitleCard}>{t.ha} Ha</Text>
@@ -64,7 +67,7 @@ export default function App({route}) {
 
         </ScrollView>
         <TouchableOpacity onPress={()=>{openCloseModal()}}  style={{position:'absolute',right:35,bottom:80}}>
-            <View style={{width:65,height:65, backgroundColor:'#0066ff', justifyContent:'center', alignItems:'center',borderRadius:32}} renderInPortal={false} shadow={2} size="sm">
+            <View style={{width:65,height:65, backgroundColor:'#20B441', justifyContent:'center', alignItems:'center',borderRadius:32}} renderInPortal={false} shadow={2} size="sm">
             <Ionicons name="add" size={30} color='#fff' />
                 </View>
         </TouchableOpacity>
@@ -78,7 +81,7 @@ export default function App({route}) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#0066ff',
+    backgroundColor: '#20B441',
     height: '100%'
 
   },
@@ -89,7 +92,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 50,
     marginTop: Platform.OS == 'ios' ? 45 : 0,
-    backgroundColor: '#0066ff',
+    backgroundColor: '#20B441',
 
   },
   title: {

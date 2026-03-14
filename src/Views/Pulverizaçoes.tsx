@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import ModalAddFazenda from '../components/modalAddFaz'
 import { useState } from 'react';
 
+
 const example = [
   {
     name: 'Bacuri',
@@ -38,14 +39,17 @@ export default function App() {
         <Text style={styles.title}>Pulverizaçoes</Text>
       </View>
       <View style={styles.body}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 5 }}>
-
-          <Text style={{ fontWeight: 'bold' }}>Selecione uma fazenda</Text>
+        
+        <View style={{flexDirection:'row',justifyContent:'flex-end', marginRight:15}}>
           <TouchableOpacity onPress={() => openCloseModal()}>
-            <Text style={{ color: '#0066ff' }}>Adicionar</Text>
+            <Ionicons name='add-circle' size={40} color={'#0066ff'}></Ionicons>
           </TouchableOpacity>
         </View>
         <ScrollView style={styles.box}>
+        <View style={{ flexDirection: 'row',justifyContent:'center', padding: 5 , marginBottom:10}}>
+
+<Text style={{ fontWeight: 'bold' , textAlign:'center', fontSize:18}}>Selecione uma fazenda</Text>
+</View>
           {fazendas.map((p,i) => (
 
 

@@ -31,7 +31,7 @@ const App = (modal) => {
                     <TouchableOpacity style={{ top: 5, right: 5, position: 'absolute' }} onPress={() => modal.press()}>
                         <Ionicons size={30} color={"red"} name='close'></Ionicons>
                     </TouchableOpacity>
-                    <Center bg={"#005db4"} h={12} w={200} borderRadius={10}>
+                    <Center bg={"#005db4"} h={12} w={'100%'} borderRadius={10}>
                     <Text style={{ fontSize: 15, fontWeight: 'bold' , color:'#fff' }}>{modal.calda.name}</Text>
                     </Center>
                     <VStack>
@@ -53,13 +53,13 @@ const App = (modal) => {
                     </VStack>
                     <VStack flex={1} justifyContent={'flex-end'}>
                         {!modal.calda.finish&&<Center pb={5}><Text style={{color:'grey'}}>Finalize a ultima calda para finalizar essa</Text></Center>}
-                    {modal.calda.ha!==modal.calda.haPulver&&
+                    {/* {modal.calda.ha!==modal.calda.haPulver&&
                     <TouchableOpacity disabled={!modal.calda.finish}  style={!modal.calda.finish?styles.buttonDisabled:styles.buttonPulver} onPress={() => send()}>
                         <Text style={{ fontWeight: 'bold', color: '#fff', fontSize: 20 }}>
                             Finalizar Calda
                         </Text>
                     </TouchableOpacity>
-                    }
+                    } */}
                     </VStack>
 
 

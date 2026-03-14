@@ -47,7 +47,7 @@ export default function App({ route }) {
     }
     const addProducts = (novo) => {
         console.log("CHEGOU ???", novo)
-        const caldasTemp = addCalda(novo.produtos, novo.config)
+        const caldasTemp = addCalda(novo.produtos, novo.config, novo.cap) //BOTEI NOVO.CAP AQUI TBM PRA MANDAR PARA A PREPARAÇÃO
 
 
         setCaldas(caldasTemp)
@@ -77,9 +77,9 @@ export default function App({ route }) {
 
     //console.log("Variaveis da Tela:", config)
 
-    const addCalda = (produtos, config) => {
+    const addCalda = (produtos, config,cap) => {
 
-        const limit = 200 / config?.taxa
+        const limit = cap / config?.taxa  // ESTAVA 200 PADRAO NO LUGAR DO CAP, MAS TROQUEI SÓ PRA DEIXAR DINAMICO
         let haTotal = route.params.haTotal
         const taxaAplicacao = config.taxa
 
@@ -238,7 +238,7 @@ export default function App({ route }) {
                     <Ionicons name='arrow-back' size={20} color={'#fff'}></Ionicons>
 
                 </TouchableOpacity>
-                <Text style={styles.title}>Pulverizaçoes</Text>
+                <Text style={styles.title}>ALL DRONES</Text>
             </View>
             <View style={styles.body}>
                 <View style={{ alignItems: 'center', marginTop: 10 }}>
