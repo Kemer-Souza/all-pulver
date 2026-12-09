@@ -6,11 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/1.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/1.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -27,20 +22,25 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "packagerOpts": {
-      "config": "metro.config.js",
-      "sourceExts": [
-        "js",
-        "jsx",
-        "ts",
-        "tsx",
-        "svg"
-      ]
-    },
     "extra": {
       "eas": {
         "projectId": "60a72eee-b478-4144-b057-d340bde11669"
       }
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-image",
+      "expo-sqlite",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/1.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "imageWidth": 200
+        }
+      ]
+    ]
   }
 }
