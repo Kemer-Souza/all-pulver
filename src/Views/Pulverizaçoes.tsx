@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity, SafeAreaView, ScrollView, Platform } from 'react-native';
-import { useNavigation } from '@react-navigation/native'
+import { useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons';
 import ModalAddFazenda from '../components/modalAddFaz'
 import { useState } from 'react';
@@ -13,7 +13,7 @@ const example = [
 ]
 
 export default function App() {
-  const navigation = useNavigation()
+  const router = useRouter()
   const [modalAddFaz, setModalAddFaz] = useState(false)
   const [fazendas, setFazendas] = useState(example)
 
@@ -32,7 +32,7 @@ export default function App() {
     <View style={styles.container}>
       <ModalAddFazenda press={openCloseModal} addFazendas={addFaz} openOrClose={modalAddFaz} ></ModalAddFazenda>
       <View style={styles.header}>
-        <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { navigation.goBack() }}>
+        <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { router.back() }}>
           <Ionicons name='arrow-back' size={20} color={'#fff'}></Ionicons>
 
         </TouchableOpacity>
@@ -53,7 +53,7 @@ export default function App() {
           {fazendas.map((p,i) => (
 
 
-            <TouchableOpacity key={p.name} style={styles.card} onPress={()=> navigation.navigate('Fazenda',{fazName:p.name})}>
+            <TouchableOpacity key={p.name} style={styles.card} onPress={()=> router.push({ pathname: '/fazenda', params: { fazName: p.name } })}>
 
               <Text style={styles.titleCard}>{p.name}</Text>
               <Text style={styles.subTitleCard}>{p.qtdTalhoes} Talhoes</Text>

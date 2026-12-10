@@ -2,19 +2,19 @@ import { Ionicons } from "@expo/vector-icons";
 import { Text, View } from "native-base";
 import React from "react";
 import { Platform, StyleSheet, TouchableOpacity } from "react-native";
-import { useNavigation } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 
 interface HeaderProps {
   title: string;
 }
 
 export default function Header({ title }: HeaderProps) {
-  const navigation = useNavigation();
+  const router = useRouter();
   return (
     <View style={styles.header}>
       <TouchableOpacity
         style={styles.backButton}
-        onPress={() => { navigation.goBack() }}
+        onPress={() => { router.back() }}
       >
         <Ionicons name='arrow-back' size={20} color={'#fff'} />
       </TouchableOpacity>

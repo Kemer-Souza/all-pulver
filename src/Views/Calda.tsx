@@ -1,23 +1,16 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { Ionicons } from "@expo/vector-icons";
 import Modal from '../components/modal';
 import Input from '../components/input';
 import Header from '../components/header';
 import { Divider } from 'native-base';
-import { RootStackParamList } from '../routes/mainStack';
+import { getAddProducts, setAddProducts } from '../services/caldaBridge';
 import { Produto, Calda } from '../types/domain';
 
-type CaldaRouteProp = RouteProp<RootStackParamList, 'Calda'> & {
-  params: {
-    addProducts: (data: Partial<Calda>) => void;
-  };
-};
-
 export default function CaldaScreen() {
-  const navigation = useNavigation();
-  const route = useRoute<CaldaRouteProp>();
+  const router = useRouter();
   const [onModal, setOnModal] = useState(false);
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [taxa, setTaxa] = useState(10);
@@ -40,14 +33,16 @@ export default function CaldaScreen() {
   };
 
   const send = () => {
-    if (route.params?.addProducts) {
-      route.params.addProducts({
+    const addProducts = getAddProducts();
+    if (addProducts) {
+      addProducts({
         produtos: [...produtos],
         config: { taxa, haPulver: 0 },
         cap: capacity
       });
     }
-    navigation.goBack();
+    setAddProducts(null);
+    router.back();
   };
 
   return (

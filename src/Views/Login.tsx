@@ -1,18 +1,18 @@
 import React from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, TextInput } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import LogoPulver from '../../assets/logo-pulver.svg';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function Login() {
-  const navigation = useNavigation();
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
       <View style={styles.container2}>
         <LogoPulver style={{ width: 50, height: 50 }} />
         <Text
-          onPress={() => navigation.navigate('Pulver' as never)}
+          onPress={() => router.push('/pulverizacoes')}
           style={{ fontFamily: 'Kanit_700Bold', fontSize: 30 }}
         >
           All Pulver
@@ -33,7 +33,7 @@ export default function Login() {
           Caso não tenha conta, entre em contato com o administrador
         </Text>
         <TouchableOpacity
-          onPress={() => navigation.navigate('Home' as never)}
+          onPress={() => router.push('/home')}
           style={styles.loginButton}
         >
           <Text style={styles.loginButtonText}>Entrar</Text>

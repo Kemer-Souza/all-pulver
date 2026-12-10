@@ -1,6 +1,5 @@
 import React from 'react';
 import { StyleSheet, View, Text as RNText } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import HeaderHome from '../components/headerHome';
 import { Feather } from '@expo/vector-icons';
 import { BarChart, Grid } from 'react-native-svg-charts';
@@ -14,7 +13,6 @@ interface LabelsProps {
 }
 
 export default function Home() {
-  const navigation = useNavigation();
   const fill = '#20B441';
   const data = [50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109, 50, 15, 70, 95, 85, 60, 109];
   const CUT_OFF = 109;

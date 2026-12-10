@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity, SafeAreaView, ScrollView, Platform } from 'react-native';
-import { useNavigation } from '@react-navigation/native'
+import { useRouter } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons';
 import ModalAddTalhao from '../../components/modalAddTalhao'
 import { useState } from 'react';
@@ -14,8 +14,8 @@ const example = [
 
 //PROVISORIO!! DEPOIS TROCA O "FAZENDA " POR fazName:route.params.fazName E TA TUDO CERTO!
 
-export default function App({route}) {
-  const navigation = useNavigation()
+export default function App() {
+  const router = useRouter()
   const [modalAddFaz, setModalAddFaz] = useState(false)
   const [talhoes, setTalhoes] = useState(example)
 
@@ -36,7 +36,7 @@ export default function App({route}) {
     <View style={styles.container}>
       <ModalAddTalhao press={openCloseModal} addTalhao={addFaz} openOrClose={modalAddFaz} ></ModalAddTalhao>
       <View style={styles.header}>
-        <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { navigation.goBack() }}>
+        <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { router.back() }}>
           <Ionicons name='arrow-back' size={20} color={'#fff'}></Ionicons>
 
         </TouchableOpacity>
@@ -52,7 +52,7 @@ export default function App({route}) {
           {talhoes.map((t,i) => (
 
 
-            <TouchableOpacity onPress={()=>navigation.navigate("Talhao",{talhaoName:t.name, fazName:'Fazenda', haTotal:t.ha})} key={t.name} style={styles.card}>
+            <TouchableOpacity onPress={()=>router.push({ pathname: '/talhao', params: { talhaoName: t.name, fazName: 'Fazenda', haTotal: String(t.ha) } })} key={t.name} style={styles.card}>
 
               <Text style={styles.titleCad}>{t.name}</Text>
               <Text style={styles.subTitleCard}>{t.ha} Ha</Text>

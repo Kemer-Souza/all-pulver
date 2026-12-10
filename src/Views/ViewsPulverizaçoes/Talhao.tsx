@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity, SafeAreaView, ScrollView, Platform } from 'react-native';
-import { useNavigation } from '@react-navigation/native'
+import { useLocalSearchParams, useRouter } from 'expo-router'
+import { setAddProducts } from '../../services/caldaBridge'
 import { Ionicons } from '@expo/vector-icons';
 import CardCalda from '../../components/cardCalda'
 import { useEffect, useState } from 'react';
@@ -24,8 +25,10 @@ const example = []
 //         und: 'ml'
 //     }]
 // }
-export default function App({ route }) {
-    const navigation = useNavigation()
+export default function App() {
+    const router = useRouter()
+    const params = useLocalSearchParams<{ talhaoName: string; fazName: string; haTotal: string }>()
+    const route = { params: { talhaoName: params.talhaoName, fazName: params.fazName, haTotal: Number(params.haTotal) } }
     const [produtos, setProdutos] = useState([])
     const [aplicacao, setAplicacao] = useState({ taxa: 10, haPulver: 0, haTotal: route.params.haTotal }) //configurações da calda/aplicação
     const [caldas, setCaldas] = useState([])
@@ -234,7 +237,7 @@ export default function App({ route }) {
         <View style={styles.container}>
             <ModalCalda openOrClose={modalCalda.openOrClose} press={changeModal} caldaFinish={lancarPulver} calda={modalCalda.calda}/>
             <View style={styles.header}>
-                <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { navigation.goBack() }}>
+                <TouchableOpacity style={{ marginLeft: 20 }} onPress={() => { router.back() }}>
                     <Ionicons name='arrow-back' size={20} color={'#fff'}></Ionicons>
 
                 </TouchableOpacity>
@@ -299,7 +302,7 @@ export default function App({ route }) {
                     </ScrollView>
                 </View>
                 {caldas.length <= 0 ?
-                    <TouchableOpacity style={styles.buttonInit} onPress={() => navigation.navigate('Calda', { addProducts: addProducts })}>
+                    <TouchableOpacity style={styles.buttonInit} onPress={() => { setAddProducts(addProducts); router.push('/calda') }}>
                         <Text style={{ fontWeight: 'bold', color: '#fff', fontSize: 20 }}>
                             Iniciar Pulverização
                         </Text>
